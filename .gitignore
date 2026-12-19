@@ -1,5 +1,11 @@
 .env
+.cache/
 __pycache__/
 *.pyc
+.pytest_cache/
 .venv/
-index/
+venv/
+predictions.jsonl
+my_tickets.jsonl
+screenshots/
+*.log

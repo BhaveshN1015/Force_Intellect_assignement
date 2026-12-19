@@ -7,6 +7,40 @@
 >
 > Short bullet points in simple English are perfectly acceptable. We are interested in your understanding and engineering decisions, not polished writing.
 
+## 0. Setup & How to Run
+
+### Prerequisites
+- Python 3.10+
+- An API key for Groq (`GROQ_API_KEY`), Gemini (`GEMINI_API_KEY`), OpenAI (`OPENAI_API_KEY`), or local Ollama.
+
+### Installation (from a fresh clone)
+```bash
+python -m venv .venv
+.venv\Scripts\activate        # On Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+copy .env.example .env        # On Linux/macOS: cp .env.example .env
+```
+Edit `.env` to set `LLM_PROVIDER` (`groq`, `gemini`, `openai`, or `ollama`) and your API key.
+
+### Commands
+```bash
+# 1. Build the local knowledge-base index
+python -m solution index --tickets data/tickets/past_tickets.json
+
+# 2. Run predictions on a JSONL ticket file
+python -m solution predict --input my_tickets.jsonl --output predictions.jsonl
+
+# 3. Evaluate on practice_tickets.json and generate submission/metrics.json
+python -m solution evaluate --gold data/tickets/practice_tickets.json --out submission/metrics.json
+
+# 4. View a ticket with role-based access control
+python -m solution view --predictions predictions.jsonl --ticket-id T-20003 --role client
+python -m solution view --predictions predictions.jsonl --ticket-id T-20003 --role developer --user dev_17 --assigned-to dev_17
+
+# 5. Run offline unit tests
+pytest -v
+```
+
 ## 1. The problem
 
 Our clients use our ERP software to manage their business operations. When they encounter an issue, they raise a support ticket through our support portal.
