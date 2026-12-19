@@ -92,20 +92,33 @@ The system uses a local JSON index at .cache/kb_index.json, so it does not requi
 ## 5. Techniques and why
 
 | Technique | Simpler option | Why I chose it | Evidence |
+|---|---|---|---|
 |Exact code matching + BM25|Plain BM25 or vector-only search|Gives priority to exact ERP error codes while also matching relevant keywords.|Citation hit rate: 1.0|
+|---|---|---|---|
 |Python guardrails + RBAC| Relying only on the AI prompt|Keeps privacy and access checks in application code. |T-20003 client view hides internal technical details. |
+|---|---|---|---|
 | Single structured LLM call|Multi-step AI agent | Keeps the workflow simpler and reduces processing time.|P95 latency: 1.929 seconds.|
+|---|---|---|---|
 | Provider-agnostic LLM client| Using one fixed provider SDK| Makes it easier to change the LLM provider through configuration.| Provider configuration and fallback support in the client.|
+|---|---|---|---|
 ## 6. Results
 
 | Metric | Value on practice_tickets |
+|---|---|---|---|
 |Number of tickets|20|
+|---|---|---|---|
 | solvability_accuracy | 0.7|
+|---|---|---|---|
 | clarity_f1 | 0.7692|
+|---|---|---|---|
 | technical_routing_f1 | 0.8571|
+|---|---|---|---|
 | citation_hit_rate |1.0 |
+|---|---|---|---|
 | avg_cost_usd_per_ticket | 0.0|
+|---|---|---|---|
 |P95 latency | 1.929 sec|
+|---|---|---|---|
 
 Important prediction mismatches
 
